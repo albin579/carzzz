@@ -1,9 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Car, DollarSign, Users, UserCheck } from "lucide-react"
-import { useAuth } from "@/hooks/use-auth"
+import { useAuthContext } from "@/contexts/auth-context"
 
 export function DashboardOverview() {
-  const { user } = useAuth()
+  const { user } = useAuthContext()
   
   // Mock data - replace with real data from your database
   const stats = [
