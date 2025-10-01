@@ -1,14 +1,13 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Car, DollarSign, Users, UserCheck, BarChart3, Menu, X, LogOut, User } from "lucide-react"
-import { useAuth } from "@/hooks/use-auth"
+import { useAuthContext } from "@/contexts/auth-context"
 
 const navigation = [
   { name: "Dashboard", href: "/", icon: BarChart3 },
@@ -25,34 +24,7 @@ interface DashboardLayoutProps {
 export function DashboardLayout({ children }: DashboardLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const pathname = usePathname()
-  const { user, isAuthenticated, isLoading, logout } = useAuth()
-
-  // Show loading state while checking authentication
-  if (isLoading) {
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
-          <p className="mt-2 text-muted-foreground">Loading...</p>
-        </div>
-      </div>
-    )
-  }
-
-  // Redirect to register if not authenticated
-  if (!isAuthenticated) {
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <div className="text-center space-y-4">
-          <h1 className="text-2xl font-semibold">Access Denied</h1>
-          <p className="text-muted-foreground">Please register first to access the car management system.</p>
-          <Button onClick={() => window.location.href = 'http://localhost:3000'}>
-            Go to Registration
-          </Button>
-        </div>
-      </div>
-    )
-  }
+  const { user, logout } = useAuthContext()
 
   return (
     <div className="flex h-screen bg-background">

@@ -22,6 +22,16 @@ CREATE TABLE IF NOT EXISTS cars (
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
+-- Create Users table
+CREATE TABLE public.users (
+    id uuid NOT NULL,
+    full_name text NULL,
+    created_at timestamptz NULL DEFAULT now(),
+    updated_at timestamptz NULL DEFAULT now(),
+    CONSTRAINT users_pkey PRIMARY KEY (id),
+    CONSTRAINT users_id_fkey FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE
+);
+
 -- Create Customers table
 CREATE TABLE IF NOT EXISTS customers (
     id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
@@ -132,6 +142,9 @@ CREATE TRIGGER update_sales_updated_at BEFORE UPDATE ON sales
 CREATE TRIGGER update_maintenance_updated_at BEFORE UPDATE ON maintenance
     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
+CREATE TRIGGER update_users_updated_at BEFORE UPDATE ON public.users
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
 -- Insert sample data
 INSERT INTO cars (vin, make, model, year, color, price, status, mileage, fuel_type, transmission) VALUES
 ('1HGBH41JXMN109186', 'Honda', 'Accord', 2023, 'Silver', 28500.00, 'available', 15000, 'gasoline', 'automatic'),
@@ -159,6 +172,7 @@ ALTER TABLE customers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE staff ENABLE ROW LEVEL SECURITY;
 ALTER TABLE sales ENABLE ROW LEVEL SECURITY;
 ALTER TABLE maintenance ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
 
 -- Create RLS policies for public access (for development)
 -- Note: In production, you should implement proper authentication
@@ -186,3 +200,7 @@ CREATE POLICY "Enable read access for all users" ON maintenance FOR SELECT USING
 CREATE POLICY "Enable insert for all users" ON maintenance FOR INSERT WITH CHECK (true);
 CREATE POLICY "Enable update for all users" ON maintenance FOR UPDATE USING (true);
 CREATE POLICY "Enable delete for all users" ON maintenance FOR DELETE USING (true);
+
+CREATE POLICY "Enable read access for authenticated users" ON public.users FOR SELECT TO authenticated USING (auth.uid() = id);
+CREATE POLICY "Enable insert for authenticated users" ON public.users FOR INSERT TO authenticated WITH CHECK (auth.uid() = id);
+CREATE POLICY "Enable update for authenticated users" ON public.users FOR UPDATE TO authenticated USING (auth.uid() = id);
