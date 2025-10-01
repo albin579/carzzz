@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Management System - Customers</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">CarManager</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a></li>
+                <li><a href="cars.html" class="nav-link">
+                    <span class="nav-icon">🚗</span>
+                    Cars
+                </a></li>
+                <li><a href="sales.html" class="nav-link">
+                    <span class="nav-icon">💰</span>
+                    Sales
+                </a></li>
+                <li><a href="staff.html" class="nav-link">
+                    <span class="nav-icon">👥</span>
+                    Staff
+                </a></li>
+                <li><a href="customers.html" class="nav-link active">
+                    <span class="nav-icon">👤</span>
+                    Customers
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Customer Management</h1>
+                <p class="page-subtitle">Manage customer relationships and data</p>
+            </header>
+
+            <!-- Search and Actions -->
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Search customers by name, email, or phone...">
+                <button class="btn btn-primary">Add New Customer</button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Total Customers</h3>
+                        <span class="stat-icon">👤</span>
+                    </div>
+                    <div class="stat-value">1,234</div>
+                    <div class="stat-change positive">+15% this month</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Active Buyers</h3>
+                        <span class="stat-icon">🛒</span>
+                    </div>
+                    <div class="stat-value">89</div>
+                    <div class="stat-change positive">+8 this month</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Repeat Customers</h3>
+                        <span class="stat-icon">🔄</span>
+                    </div>
+                    <div class="stat-value">156</div>
+                    <div class="stat-change positive">+12% loyalty rate</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Avg Purchase</h3>
+                        <span class="stat-icon">💵</span>
+                    </div>
+                    <div class="stat-value">$32,400</div>
+                    <div class="stat-change neutral">-3% this month</div>
+                </div>
+            </div>
+
+            <!-- Customers Table -->
+            <div class="content-section">
+                <h2>Customer Database</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Customer ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Last Purchase</th>
+                            <th>Total Spent</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>C001</td>
+                            <td>John Smith</td>
+                            <td>john.smith@email.com</td>
+                            <td>(555) 123-4567</td>
+                            <td>15/01/2024</td>
+                            <td>$28,500</td>
+                            <td><span class="status-badge status-available">Active</span></td>
+                            <td>
+                                <button class="btn btn-secondary">Edit</button>
+                                <button class="btn btn-secondary">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>C002</td>
+                            <td>Emily Davis</td>
+                            <td>emily.davis@email.com</td>
+                            <td>(555) 234-5678</td>
+                            <td>14/01/2024</td>
+                            <td>$42,900</td>
+                            <td><span class="status-badge status-available">Active</span></td>
+                            <td>
+                                <button class="btn btn-secondary">Edit</button>
+                                <button class="btn btn-secondary">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>C003</td>
+                            <td>Robert Brown</td>
+                            <td>robert.brown@email.com</td>
+                            <td>(555) 345-6789</td>
+                            <td>13/01/2024</td>
+                            <td>$38,200</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-secondary">Edit</button>
+                                <button class="btn btn-secondary">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>C004</td>
+                            <td>Maria Garcia</td>
+                            <td>maria.garcia@email.com</td>
+                            <td>(555) 456-7890</td>
+                            <td>12/01/2024</td>
+                            <td>$26,800</td>
+                            <td><span class="status-badge status-available">Active</span></td>
+                            <td>
+                                <button class="btn btn-secondary">Edit</button>
+                                <button class="btn btn-secondary">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>C005</td>
+                            <td>James Wilson</td>
+                            <td>james.wilson@email.com</td>
+                            <td>(555) 567-8901</td>
+                            <td>11/01/2024</td>
+                            <td>$31,500</td>
+                            <td><span class="status-badge status-available">Active</span></td>
+                            <td>
+                                <button class="btn btn-secondary">Edit</button>
+                                <button class="btn btn-secondary">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>C006</td>
+                            <td>Jennifer Taylor</td>
+                            <td>jennifer.taylor@email.com</td>
+                            <td>(555) 678-9012</td>
+                            <td>10/01/2024</td>
+                            <td>$24,300</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-secondary">Edit</button>
+                                <button class="btn btn-secondary">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>C007</td>
+                            <td>Michael Johnson</td>
+                            <td>michael.johnson@email.com</td>
+                            <td>(555) 789-0123</td>
+                            <td>28/12/2023</td>
+                            <td>$67,200</td>
+                            <td><span class="status-badge status-available">Active</span></td>
+                            <td>
+                                <button class="btn btn-secondary">Edit</button>
+                                <button class="btn btn-secondary">View</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

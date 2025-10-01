@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Management System - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">CarManager</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a></li>
+                <li><a href="cars.html" class="nav-link">
+                    <span class="nav-icon">🚗</span>
+                    Cars
+                </a></li>
+                <li><a href="sales.html" class="nav-link">
+                    <span class="nav-icon">💰</span>
+                    Sales
+                </a></li>
+                <li><a href="staff.html" class="nav-link">
+                    <span class="nav-icon">👥</span>
+                    Staff
+                </a></li>
+                <li><a href="customers.html" class="nav-link">
+                    <span class="nav-icon">👤</span>
+                    Customers
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Dashboard Overview</h1>
+                <p class="page-subtitle">Welcome to your car management system</p>
+            </header>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Total Cars</h3>
+                        <span class="stat-icon">🚗</span>
+                    </div>
+                    <div class="stat-value">156</div>
+                    <div class="stat-change positive">+12% from last month</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Total Sales</h3>
+                        <span class="stat-icon">💰</span>
+                    </div>
+                    <div class="stat-value">$2.4M</div>
+                    <div class="stat-change positive">+8% from last month</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Active Staff</h3>
+                        <span class="stat-icon">👥</span>
+                    </div>
+                    <div class="stat-value">24</div>
+                    <div class="stat-change neutral">No change</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Customers</h3>
+                        <span class="stat-icon">👤</span>
+                    </div>
+                    <div class="stat-value">1,234</div>
+                    <div class="stat-change positive">+15% from last month</div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="content-section">
+                <h2>Recent Activity</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">🚗</div>
+                        <div class="activity-content">
+                            <div class="activity-title">New car added to inventory</div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">💰</div>
+                        <div class="activity-content">
+                            <div class="activity-title">Sale completed - BMW X5</div>
+                            <div class="activity-time">4 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">👤</div>
+                        <div class="activity-content">
+                            <div class="activity-title">New customer registered</div>
+                            <div class="activity-time">6 hours ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

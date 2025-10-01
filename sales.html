@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Management System - Sales</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">CarManager</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a></li>
+                <li><a href="cars.html" class="nav-link">
+                    <span class="nav-icon">🚗</span>
+                    Cars
+                </a></li>
+                <li><a href="sales.html" class="nav-link active">
+                    <span class="nav-icon">💰</span>
+                    Sales
+                </a></li>
+                <li><a href="staff.html" class="nav-link">
+                    <span class="nav-icon">👥</span>
+                    Staff
+                </a></li>
+                <li><a href="customers.html" class="nav-link">
+                    <span class="nav-icon">👤</span>
+                    Customers
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Sales Management</h1>
+                <p class="page-subtitle">Track and manage vehicle sales</p>
+            </header>
+
+            <!-- Search and Actions -->
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Search sales by customer, car, or sale ID...">
+                <button class="btn btn-primary">New Sale</button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Total Sales</h3>
+                        <span class="stat-icon">💰</span>
+                    </div>
+                    <div class="stat-value">$2.4M</div>
+                    <div class="stat-change positive">+8% this month</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Cars Sold</h3>
+                        <span class="stat-icon">🚗</span>
+                    </div>
+                    <div class="stat-value">67</div>
+                    <div class="stat-change positive">+12 this month</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Avg Sale Price</h3>
+                        <span class="stat-icon">📈</span>
+                    </div>
+                    <div class="stat-value">$35,820</div>
+                    <div class="stat-change neutral">-2% this month</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Pending Sales</h3>
+                        <span class="stat-icon">⏳</span>
+                    </div>
+                    <div class="stat-value">8</div>
+                    <div class="stat-change neutral">Awaiting completion</div>
+                </div>
+            </div>
+
+            <!-- Sales Table -->
+            <div class="content-section">
+                <h2>Recent Sales</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Sale ID</th>
+                            <th>Customer</th>
+                            <th>Vehicle</th>
+                            <th>Sale Price</th>
+                            <th>Sales Person</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#S001</td>
+                            <td>John Smith</td>
+                            <td>2023 Honda Accord</td>
+                            <td>$28,500</td>
+                            <td>Sarah Johnson</td>
+                            <td>15/01/2024</td>
+                            <td><span class="status-badge status-available">Completed</span></td>
+                            <td>
+                                <button class="btn btn-secondary">View</button>
+                                <button class="btn btn-secondary">Print</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#S002</td>
+                            <td>Emily Davis</td>
+                            <td>2023 BMW 3 Series</td>
+                            <td>$42,900</td>
+                            <td>Mike Wilson</td>
+                            <td>14/01/2024</td>
+                            <td><span class="status-badge status-available">Completed</span></td>
+                            <td>
+                                <button class="btn btn-secondary">View</button>
+                                <button class="btn btn-secondary">Print</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#S003</td>
+                            <td>Robert Brown</td>
+                            <td>2023 Ford F-150</td>
+                            <td>$38,200</td>
+                            <td>Lisa Chen</td>
+                            <td>13/01/2024</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-secondary">View</button>
+                                <button class="btn btn-primary">Complete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#S004</td>
+                            <td>Maria Garcia</td>
+                            <td>2022 Toyota Camry</td>
+                            <td>$26,800</td>
+                            <td>David Lee</td>
+                            <td>12/01/2024</td>
+                            <td><span class="status-badge status-available">Completed</span></td>
+                            <td>
+                                <button class="btn btn-secondary">View</button>
+                                <button class="btn btn-secondary">Print</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#S005</td>
+                            <td>James Wilson</td>
+                            <td>2022 Mazda CX-5</td>
+                            <td>$31,500</td>
+                            <td>Sarah Johnson</td>
+                            <td>11/01/2024</td>
+                            <td><span class="status-badge status-available">Completed</span></td>
+                            <td>
+                                <button class="btn btn-secondary">View</button>
+                                <button class="btn btn-secondary">Print</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#S006</td>
+                            <td>Jennifer Taylor</td>
+                            <td>2023 Hyundai Elantra</td>
+                            <td>$24,300</td>
+                            <td>Mike Wilson</td>
+                            <td>10/01/2024</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-secondary">View</button>
+                                <button class="btn btn-primary">Complete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
