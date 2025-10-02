@@ -3,6 +3,8 @@
 import type React from "react"
 import Link from "next/link"
 import { useState } from "react"
+import { useRouter } from "next/navigation"
+import { supabase } from "@/lib/supabase"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -10,12 +12,12 @@ import { Label } from "@/components/ui/label"
 export function RegisterForm() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [success, setSuccess] = useState(false)
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
     password: "",
   })
+  const router = useRouter()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -23,42 +25,40 @@ export function RegisterForm() {
     setError(null)
 
     try {
-      const response = await fetch("/api/auth/register", {
+      // 1. Register the user
+      const registerResponse = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       })
 
-      const result = await response.json()
+      const registerResult = await registerResponse.json()
 
-      if (!response.ok) {
-        throw new Error(result.error || "An unexpected error occurred.")
+      if (!registerResponse.ok) {
+        throw new Error(registerResult.error || "An unexpected error occurred during registration.")
       }
 
-      setSuccess(true)
+      // 2. Sign the user in
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email: formData.email,
+        password: formData.password,
+      })
+
+      if (signInError) {
+        throw new Error(signInError.message || "Failed to sign in after registration.")
+      }
+
+      // 3. Redirect to dashboard on success
+      router.push("/")
+
     } catch (error: any) {
       setError(error.message)
-    } finally {
       setIsLoading(false)
     }
   }
 
   const handleChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
-  }
-
-  if (success) {
-    return (
-      <div className="space-y-4 text-center">
-        <h3 className="text-2xl font-semibold">Registration Successful!</h3>
-        <p className="text-muted-foreground">
-          A confirmation link has been sent to your email. Please check your inbox to complete the process.
-        </p>
-        <Link href="/login" className="inline-block px-4 py-2 text-sm font-medium text-primary bg-primary-foreground rounded-md border hover:bg-accent">
-          Go to Sign In
-        </Link>
-      </div>
-    )
   }
 
   return (
